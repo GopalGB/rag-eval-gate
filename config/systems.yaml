@@ -1,0 +1,34 @@
+# Systems measured by run_eval.py. Every tuned value is chosen on TRAIN qrels only.
+# Test qrels are read once, after tuning is frozen.
+systems:
+  bm25_baseline:
+    description: "BM25Okapi, k1=1.5, b=0.75, lowercase ASCII alphanumeric tokens, title + text"
+    kind: bm25
+    text: title_text
+    stem: false
+    k1: 1.5
+    b: 0.75
+  bm25_tuned:
+    description: "BM25Okapi with Porter stemming; k1 and b chosen by a grid on TRAIN qrels (nDCG@10)"
+    kind: bm25
+    text: title_text
+    stem: true
+    grid:
+      k1: [0.6, 0.9, 1.2, 1.5]
+      b: [0.5, 0.75, 0.9]
+  bm25_rerank:
+    description: "bm25_tuned top-N rescored by a local ONNX cross-encoder; alpha chosen on a TRAIN sample"
+    kind: rerank
+    base: bm25_tuned
+    candidates: 50
+    candidates_low_memory: 30
+    alpha_grid: [0.0, 0.25, 0.5, 0.75, 1.0]
+    tune_sample_queries: 200
+    tune_seed: 13
+  bm25_title_only:
+    description: "Deliberate weaker change for the gate demo: BM25 over titles only, default parameters"
+    kind: bm25
+    text: title
+    stem: false
+    k1: 1.5
+    b: 0.75

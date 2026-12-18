@@ -1,0 +1,15 @@
+# Quality gate thresholds for bm25_tuned (checked by evalgate.gate; exit 1 on any miss).
+#
+# Margin rule (set once, from the measured bm25_tuned run on TEST qrels, 2026-12-18):
+#   quality minimum = measured value - 0.010, rounded down to 3 decimals.
+#   latency maximum = about 50x the measured p95 (9.96 ms on the author's M2 laptop), rounded up to
+#   500 ms, so a slower shared CI runner does not flake.
+# A threshold is never set above the measured value. Do not edit these in CI; change them in a reviewed PR.
+#
+# Measured bm25_tuned: nDCG@10 0.6697, Recall@10 0.7990, Recall@50 0.9013, MRR@10 0.6334, p95 9.958 ms.
+thresholds:
+  ndcg_at_10_min: 0.659
+  recall_at_10_min: 0.789
+  recall_at_50_min: 0.891
+  mrr_at_10_min: 0.623
+  p95_latency_ms_max: 500.0
